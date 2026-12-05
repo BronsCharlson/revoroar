@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Sound – Datenschutzerklärung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, ruhig, ein gut gesetztes Dokument.
+   IDEA: ein amtliches Merkblatt – Kernaussage zuerst, dann Abschnitte.
+   PICTURE: Übersichtstabelle "welche Daten, wofür, wohin" direkt unter dem Titel.
+   COLOUR and TYPE: Weiß, Tinte #101418, gelbes Feld nur hinter der Kernaussage; Manrope.
+   LAYOUT: eine Spalte, max. 70 Zeichen, Abschnittslinks oben. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef0f2);--mute:light-dark(#4a535c,#a9b1b9);--line:light-dark(#dfe3e7,#2a3138);--key:light-dark(#ffd84a,#5a4a00);--blank:light-dark(#fff4c2,#3a3200)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
+h2{font-size:21px;line-height:1.25;margin:40px 0 8px;font-weight:700}
+p,li{max-width:68ch}
+.meta{color:var(--mute);margin:0 0 24px}
+.key{background:var(--key);padding:18px 20px;border-radius:6px;font-size:17px;font-weight:600;margin:0 0 28px}
+.key p{margin:0;max-width:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:14px}
+nav a{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 0}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13px}
+.blank{background:var(--blank);padding:1px 6px;border-radius:3px;font-weight:600}
+address{font-style:normal;line-height:1.7}
+a{color:inherit}
+footer{margin-top:48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>Datenschutzerklärung für EV Sound</h1>
+<p class="meta">Android-Auto-App „EV Sound“ (Paket <code>de.gsteinbach.evsound.car</code>) · Stand: 5. Dezember 2026</p>
+
+<div class="key"><p>EV Sound verarbeitet alle Daten ausschließlich auf deinem Smartphone. Die App hat keinen Internetzugang, überträgt keine Daten an den Entwickler oder an Dritte und enthält weder Werbung noch Analyse- oder Tracking-Dienste.</p></div>
+
+<nav class="scroll" aria-label="Abschnitte">
+<a href="#verantwortlich">Verantwortlicher</a><a href="#daten">Verarbeitete Daten</a><a href="#berechtigungen">Berechtigungen</a><a href="#speicherung">Speicherung</a><a href="#dritte">Google</a><a href="#rechte">Deine Rechte</a><a href="#aenderungen">Änderungen</a>
+</nav>
+
+<table class="stack">
+<thead><tr><th>Daten</th><th>Zweck</th><th>Wo verarbeitet</th><th>Gespeichert?</th></tr></thead>
+<tbody>
+<tr><td>Fahrzeuggeschwindigkeit (über Android Auto)</td><td>Fahrgeräusch passend zur Geschwindigkeit erzeugen</td><td>Nur auf dem Smartphone</td><td>Nein, nur im Arbeitsspeicher</td></tr>
+<tr><td>Standort (GPS), nur als Ersatz</td><td>Geschwindigkeit berechnen, falls das Fahrzeug keine liefert</td><td>Nur auf dem Smartphone</td><td>Nein, nur im Arbeitsspeicher</td></tr>
+<tr><td>App-Einstellungen (Sound, Lautstärke, Klangregler)</td><td>Deine Auswahl beim nächsten Start wiederherstellen</td><td>Nur auf dem Smartphone</td><td>Ja, lokal in der App</td></tr>
+</tbody>
+</table>
+
+<h2 id="verantwortlich">1. Verantwortlicher</h2>
+<p>Verantwortlich für diese App im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+<address>
+Georg Steinbach<br>
+Friedrich-Zahn-Str. 36<br>
+80999 München, Deutschland<br>
+E-Mail: <a href="mailto:gs@stonecreekpaint.com">gs@stonecreekpaint.com</a>
+</address>
+
+<h2 id="daten">2. Welche Daten die App verarbeitet</h2>
+<p><strong>Fahrzeuggeschwindigkeit.</strong> Während die App in Android Auto läuft, empfängt sie über die Android-Auto-Schnittstelle die aktuelle Geschwindigkeit deines Fahrzeugs. Daraus erzeugt sie in Echtzeit ein synthetisches Fahrgeräusch. Die Werte werden nur im Arbeitsspeicher gehalten, nicht gespeichert und nicht übertragen.</p>
+<p><strong>Standort.</strong> Nur wenn dein Fahrzeug keine Geschwindigkeit liefert und du den Standortzugriff erlaubt hast, berechnet die App die Geschwindigkeit aus GPS-Daten. Der Standort wird nur verwendet, solange die App aktiv ist, nicht gespeichert, nicht übertragen und nicht für andere Zwecke genutzt. Die App greift nicht im Hintergrund auf den Standort zu.</p>
+<p><strong>Einstellungen.</strong> Deine gewählten Sounds und Regler werden lokal in der App gespeichert, damit sie beim nächsten Start wieder da sind. Diese Angaben beziehen sich nicht auf deine Person.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von dir gewünschten Funktion) sowie für den Standort deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die du über die Android-Berechtigung erteilst und jederzeit in den Systemeinstellungen widerrufen kannst.</p>
+
+<h2 id="berechtigungen">3. Berechtigungen</h2>
+<ul>
+<li><strong>Fahrzeuggeschwindigkeit</strong> (<code>CAR_SPEED</code>): Geschwindigkeit aus dem Fahrzeug lesen.</li>
+<li><strong>Standort</strong> (genau und ungefähr): nur als Ersatz für die Fahrzeuggeschwindigkeit, nur während der Nutzung.</li>
+<li><strong>Vordergrunddienst</strong> (Medienwiedergabe, Standort): Sound weiterspielen, während andere Apps wie die Navigation angezeigt werden.</li>
+<li><strong>Benachrichtigungen</strong>: Anzeige der laufenden Wiedergabe mit Stopp-Taste.</li>
+</ul>
+<p>Die App fordert keine Internet-Berechtigung an und kann deshalb keine Daten über das Netz senden.</p>
+
+<h2 id="speicherung">4. Speicherung und Löschung</h2>
+<p>Gespeichert werden nur die App-Einstellungen, lokal auf deinem Gerät. Sie werden gelöscht, wenn du die App deinstallierst oder in den Android-Einstellungen ihre Daten löschst. Ist die Android-Datensicherung deines Google-Kontos aktiv, können diese Einstellungen Teil der Sicherung sein; diese Sicherung verwaltet Google, nicht der Entwickler.</p>
+
+<h2 id="dritte">5. Google Play und Android Auto</h2>
+<p>Für Download und Betrieb nutzt du Google Play und Android Auto, Dienste der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei verarbeitet Google Daten nach eigener Verantwortung, zum Beispiel für Installation, Updates und die Verbindung zum Fahrzeug. Darauf hat der Entwickler keinen Einfluss. Details findest du in der <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+
+<h2 id="rechte">6. Deine Rechte</h2>
+<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch, und du kannst erteilte Einwilligungen jederzeit widerrufen. Da der Entwickler keine Daten von dir erhält, liegen ihm in der Regel keine Daten vor, auf die sich diese Rechte beziehen könnten. Für Fragen genügt eine E-Mail an die oben genannte Adresse.</p>
+<p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Bundesland, in dem du wohnst.</p>
+
+<h2 id="aenderungen">7. Änderungen</h2>
+<p>Ändert sich die App so, dass andere Daten verarbeitet werden, wird diese Erklärung angepasst. Es gilt jeweils die hier veröffentlichte Fassung.</p>
+
+</main>
+</body>
+</html>
