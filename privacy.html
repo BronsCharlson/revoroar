@@ -1,17 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rev-o-Roar – Datenschutzerklärung</title>
+<title>Rev-o-Roar – Privacy Policy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: formal, ruhig, ein gut gesetztes Dokument.
-   IDEA: ein amtliches Merkblatt – Kernaussage zuerst, dann Abschnitte.
-   PICTURE: Übersichtstabelle "welche Daten, wofür, wohin" direkt unter dem Titel.
-   COLOUR and TYPE: Weiß, Tinte #101418, gelbes Feld nur hinter der Kernaussage; Manrope.
-   LAYOUT: eine Spalte, max. 70 Zeichen, Abschnittslinks oben. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef0f2);--mute:light-dark(#4a535c,#a9b1b9);--line:light-dark(#dfe3e7,#2a3138);--key:light-dark(#ffd84a,#5a4a00);--blank:light-dark(#fff4c2,#3a3200)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,60 +33,63 @@ footer{margin-top:48px;color:var(--mute);font-size:14px}
 </head>
 <body>
 <main>
-<h1>Datenschutzerklärung für Rev-o-Roar: EV Engine Sounds</h1>
-<p class="meta">Android-Auto-App „Rev-o-Roar: EV Engine Sounds“ (Paket <code>de.gsteinbach.revoroar.car</code>) · Stand: 5. Dezember 2026</p>
+<h1>Privacy Policy for Rev-o-Roar: EV Engine Sounds</h1>
+<p class="meta">Android Auto app “Rev-o-Roar: EV Engine Sounds” (package <code>de.gsteinbach.revoroar.car</code>) · Effective: 6 December 2026</p>
 
-<div class="key"><p>Rev-o-Roar verarbeitet alle Daten ausschließlich auf deinem Smartphone. Die App hat keinen Internetzugang, überträgt keine Daten an den Entwickler oder an Dritte und enthält weder Werbung noch Analyse- oder Tracking-Dienste.</p></div>
+<div class="key"><p>Rev-o-Roar processes all data only on your phone. The app has no internet access, sends no data to the developer or to third parties, and contains no ads, analytics or tracking.</p></div>
 
-<nav class="scroll" aria-label="Abschnitte">
-<a href="#verantwortlich">Verantwortlicher</a><a href="#daten">Verarbeitete Daten</a><a href="#berechtigungen">Berechtigungen</a><a href="#speicherung">Speicherung</a><a href="#dritte">Google</a><a href="#rechte">Deine Rechte</a><a href="#aenderungen">Änderungen</a>
+<nav aria-label="Sections">
+<a href="#controller">Controller</a><a href="#data">Data processed</a><a href="#permissions">Permissions</a><a href="#storage">Storage</a><a href="#google">Google</a><a href="#rights">Your rights</a><a href="#changes">Changes</a>
 </nav>
 
 <table class="stack">
-<thead><tr><th>Daten</th><th>Zweck</th><th>Wo verarbeitet</th><th>Gespeichert?</th></tr></thead>
+<thead><tr><th>Data</th><th>Purpose</th><th>Where processed</th><th>Stored?</th></tr></thead>
 <tbody>
-<tr><td>Fahrzeuggeschwindigkeit (über Android Auto)</td><td>Fahrgeräusch passend zur Geschwindigkeit erzeugen</td><td>Nur auf dem Smartphone</td><td>Nein, nur im Arbeitsspeicher</td></tr>
-<tr><td>Standort (GPS), nur als Ersatz</td><td>Geschwindigkeit berechnen, falls das Fahrzeug keine liefert</td><td>Nur auf dem Smartphone</td><td>Nein, nur im Arbeitsspeicher</td></tr>
-<tr><td>App-Einstellungen (Sound, Lautstärke, Klangregler)</td><td>Deine Auswahl beim nächsten Start wiederherstellen</td><td>Nur auf dem Smartphone</td><td>Ja, lokal in der App</td></tr>
+<tr><td>Vehicle speed (via Android Auto)</td><td>Generate a driving sound that matches your speed</td><td>Only on your phone</td><td>No, kept in memory only</td></tr>
+<tr><td>Location (GPS), only as a fallback</td><td>Calculate speed if the vehicle does not provide it</td><td>Only on your phone</td><td>No, kept in memory only</td></tr>
+<tr><td>App settings (sound, volume, tone controls, gearbox)</td><td>Restore your choices the next time you start the app</td><td>Only on your phone</td><td>Yes, locally in the app</td></tr>
 </tbody>
 </table>
 
-<h2 id="verantwortlich">1. Verantwortlicher</h2>
-<p>Verantwortlich für diese App im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+<h2 id="controller">1. Controller</h2>
+<p>The controller for this app within the meaning of the EU General Data Protection Regulation (GDPR) is:</p>
 <address>
 Georg Steinbach<br>
 Friedrich-Zahn-Str. 36<br>
-80999 München, Deutschland<br>
-E-Mail: <a href="mailto:gs@stonecreekpaint.com">gs@stonecreekpaint.com</a>
+80999 Munich, Germany<br>
+Email: <a href="mailto:gs@stonecreekpaint.com">gs@stonecreekpaint.com</a>
 </address>
 
-<h2 id="daten">2. Welche Daten die App verarbeitet</h2>
-<p><strong>Fahrzeuggeschwindigkeit.</strong> Während die App in Android Auto läuft, empfängt sie über die Android-Auto-Schnittstelle die aktuelle Geschwindigkeit deines Fahrzeugs. Daraus erzeugt sie in Echtzeit ein synthetisches Fahrgeräusch. Die Werte werden nur im Arbeitsspeicher gehalten, nicht gespeichert und nicht übertragen.</p>
-<p><strong>Standort.</strong> Nur wenn dein Fahrzeug keine Geschwindigkeit liefert und du den Standortzugriff erlaubt hast, berechnet die App die Geschwindigkeit aus GPS-Daten. Der Standort wird nur verwendet, solange die App aktiv ist, nicht gespeichert, nicht übertragen und nicht für andere Zwecke genutzt. Die App greift nicht im Hintergrund auf den Standort zu.</p>
-<p><strong>Einstellungen.</strong> Deine gewählten Sounds und Regler werden lokal in der App gespeichert, damit sie beim nächsten Start wieder da sind. Diese Angaben beziehen sich nicht auf deine Person.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von dir gewünschten Funktion) sowie für den Standort deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die du über die Android-Berechtigung erteilst und jederzeit in den Systemeinstellungen widerrufen kannst.</p>
+<h2 id="data">2. What data the app processes</h2>
+<p><strong>Vehicle speed.</strong> While the app runs in Android Auto, it receives your vehicle’s current speed through the Android Auto interface and uses it to generate a synthetic driving sound in real time. The values are held in memory only; they are not stored and not transmitted.</p>
+<p><strong>Location.</strong> Only if your vehicle does not provide its speed and you have granted location access, the app calculates speed from GPS data. Location is used only while the app is active, is not stored, not transmitted and not used for any other purpose. The app does not access location in the background.</p>
+<p><strong>Settings.</strong> Your chosen sounds and controls are stored locally in the app so they are restored the next time you start it. These settings do not relate to you as a person.</p>
+<p>The legal basis is Art. 6(1)(b) GDPR (providing the function you requested) and, for location, your consent under Art. 6(1)(a) GDPR, which you give through the Android permission and can withdraw at any time in the system settings.</p>
 
-<h2 id="berechtigungen">3. Berechtigungen</h2>
+<h2 id="permissions">3. Permissions</h2>
 <ul>
-<li><strong>Fahrzeuggeschwindigkeit</strong> (<code>CAR_SPEED</code>): Geschwindigkeit aus dem Fahrzeug lesen.</li>
-<li><strong>Standort</strong> (genau und ungefähr): nur als Ersatz für die Fahrzeuggeschwindigkeit, nur während der Nutzung.</li>
-<li><strong>Vordergrunddienst</strong> (Medienwiedergabe, Standort): Sound weiterspielen, während andere Apps wie die Navigation angezeigt werden.</li>
-<li><strong>Benachrichtigungen</strong>: Anzeige der laufenden Wiedergabe mit Stopp-Taste.</li>
+<li><strong>Vehicle speed</strong> (<code>CAR_SPEED</code>): read the speed from the vehicle.</li>
+<li><strong>Location</strong> (precise and approximate): only as a fallback for vehicle speed, only while in use.</li>
+<li><strong>Foreground service</strong> (media playback, location): keep the sound playing while other apps such as navigation are on screen.</li>
+<li><strong>Notifications</strong>: show the ongoing playback with a Stop button.</li>
 </ul>
-<p>Die App fordert keine Internet-Berechtigung an und kann deshalb keine Daten über das Netz senden.</p>
+<p>The app does not request the internet permission and therefore cannot send data over the network.</p>
 
-<h2 id="speicherung">4. Speicherung und Löschung</h2>
-<p>Gespeichert werden nur die App-Einstellungen, lokal auf deinem Gerät. Sie werden gelöscht, wenn du die App deinstallierst oder in den Android-Einstellungen ihre Daten löschst. Ist die Android-Datensicherung deines Google-Kontos aktiv, können diese Einstellungen Teil der Sicherung sein; diese Sicherung verwaltet Google, nicht der Entwickler.</p>
+<h2 id="storage">4. Storage and deletion</h2>
+<p>Only the app settings are stored, locally on your device. They are deleted when you uninstall the app or clear its data in the Android settings. If Android backup is enabled for your Google account, these settings may be included in that backup; the backup is managed by Google, not by the developer.</p>
 
-<h2 id="dritte">5. Google Play und Android Auto</h2>
-<p>Für Download und Betrieb nutzt du Google Play und Android Auto, Dienste der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei verarbeitet Google Daten nach eigener Verantwortung, zum Beispiel für Installation, Updates und die Verbindung zum Fahrzeug. Darauf hat der Entwickler keinen Einfluss. Details findest du in der <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+<h2 id="google">5. Google Play and Android Auto</h2>
+<p>To download and use the app you use Google Play and Android Auto, services of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google processes data under its own responsibility, for example for installation, updates and the connection to your vehicle. The developer has no influence on this. See the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> for details.</p>
 
-<h2 id="rechte">6. Deine Rechte</h2>
-<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch, und du kannst erteilte Einwilligungen jederzeit widerrufen. Da der Entwickler keine Daten von dir erhält, liegen ihm in der Regel keine Daten vor, auf die sich diese Rechte beziehen könnten. Für Fragen genügt eine E-Mail an die oben genannte Adresse.</p>
-<p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Bundesland, in dem du wohnst.</p>
+<h2 id="rights">6. Your rights</h2>
+<p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection, and you can withdraw any consent at any time. Because the developer receives no data from you, there is normally no data held about you to which these rights could apply. For questions, simply send an email to the address above.</p>
+<p>You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the country or German federal state where you live.</p>
 
-<h2 id="aenderungen">7. Änderungen</h2>
-<p>Ändert sich die App so, dass andere Daten verarbeitet werden, wird diese Erklärung angepasst. Es gilt jeweils die hier veröffentlichte Fassung.</p>
+<h2 id="children">7. Children</h2>
+<p>The app is not directed at children and collects no personal data from anyone, including children.</p>
+
+<h2 id="changes">8. Changes</h2>
+<p>If the app changes so that it processes other data, this policy will be updated. The version published on this page applies.</p>
 
 </main>
 </body>
