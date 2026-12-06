@@ -1,2 +1,253 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rev-o-Roar: EV Engine Sounds</title></head>
-<body style="font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px"><h1>Rev-o-Roar: EV Engine Sounds</h1><p>Engine sounds for electric cars in Android Auto.</p><p><a href="privacy.html">Privacy Policy</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rev-o-Roar: EV Engine Sounds</title>
+<meta name="description" content="Rev-o-Roar gives your electric car a sound in Android Auto: engines, starfighters, submarines, chiptunes and comedy farts that follow your real speed.">
+<meta property="og:title" content="Rev-o-Roar: EV Engine Sounds">
+<meta property="og:description" content="Driving sounds for electric cars in Android Auto, following your real speed.">
+<meta property="og:image" content="https://bronscharlson.github.io/revoroar/img/icon-512.png">
+<meta name="theme-color" content="#14080a">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0b0c;--panel:#1b1416;--line:#33272a;--ink:#f6eeec;--mute:#b6a6a4;--hot:#ff6a2b;--crimson:#c4123a;--grad:linear-gradient(120deg,#ff9a2b,#ff4d2b 45%,#c4123a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+header.hero{position:relative;padding:clamp(48px,9vw,112px) 0 clamp(48px,7vw,88px);overflow:hidden;border-bottom:1px solid var(--line)}
+header.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:780px;height:780px;background:radial-gradient(closest-side,rgba(255,77,43,.38),rgba(196,18,58,.12) 55%,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.hero img.icon{width:clamp(120px,20vw,220px);height:auto;border-radius:24%;box-shadow:0 30px 80px rgba(196,18,58,.35)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);margin:0 0 12px}
+h1{font-size:clamp(40px,7.4vw,80px);line-height:1;margin:0 0 20px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--mute);max-width:36ch;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--grad);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.soon{font-size:14px;color:var(--mute)}
+section{padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.steps li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--grad);font-weight:800;margin-bottom:14px}
+.steps h3,.feat h3{margin:0 0 6px;font-size:19px}
+.steps p,.feat p{margin:0;color:var(--mute);font-size:16px}
+.steps{padding:0;margin:0}
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.world{--a:#888;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:56px 1fr;gap:4px 16px;align-items:start;align-content:start;transition:border-color .2s}
+.world.playing{border-color:var(--a)}
+.world .tile{grid-row:span 2;width:56px;height:56px;border-radius:14px;background:var(--a);display:grid;place-items:center}
+.world .tile img{width:34px;height:34px;overflow:hidden}
+.world h3{margin:2px 0 0;font-size:20px}
+.world p{margin:0;color:var(--mute);font-size:15px}
+.world .player{grid-column:1/-1;margin-top:14px;display:flex;align-items:center;gap:12px}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--a);color:#fff;cursor:pointer;display:grid;place-items:center}
+.play svg{width:18px;height:18px;fill:currentColor}
+.play:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--a)}
+.time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#06201c}
+.note{font-size:14px;color:var(--mute);margin:20px 0 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 36px}
+.feat div{border-top:3px solid;border-image:var(--grad) 1;padding-top:16px}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.req ul{margin:0;padding-left:20px;color:var(--mute)}
+.req li{margin:6px 0}
+.req li strong{color:var(--ink)}
+footer{padding:40px 0 56px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer nav{display:flex;gap:20px}
+.credits{font-size:14px;color:var(--mute)}
+.credits li{margin:4px 0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img.icon{order:-1;width:112px}.steps,.req{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">For Android Auto</p>
+      <h1>Give your EV a <span>roar.</span></h1>
+      <p class="lead">Rev-o-Roar plays a driving sound in your electric car that follows your real speed: engines, starfighters, submarines, chiptunes and, yes, comedy farts.</p>
+      <div class="cta">
+        <a class="btn primary" href="#worlds">▶ Listen to the sounds</a>
+        <span class="soon">Coming soon to Google Play</span>
+      </div>
+    </div>
+    <img class="icon" src="img/icon-512.png" alt="Rev-o-Roar app icon: a rev gauge made of sound bars" width="512" height="512">
+  </div>
+</header>
+
+<main>
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Electric cars are quiet. Rev-o-Roar turns your speed into sound and plays it through the car’s speakers, next to your navigation.</p>
+    <ol class="steps">
+      <li><h3>Connect</h3><p>Plug your phone into the car or connect wirelessly. Rev-o-Roar appears in Android Auto.</p></li>
+      <li><h3>Pick a sound world</h3><p>Choose one of seven worlds on the car screen, or let random mode surprise you.</p></li>
+      <li><h3>Drive</h3><p>Pitch, load and effects follow the car’s speed: pulling away, accelerating, coasting and braking.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="worlds">
+  <div class="wrap">
+    <h2>Seven sound worlds</h2>
+    <p class="sub">Each sample is a simulated test drive: pulling away from a stop and accelerating to 120 km/h, with the Comfort gearbox.</p>
+    <div class="worlds">
+      <article class="world" style="--a:#d81b60" data-src="audio/chip.m4a">
+        <div class="tile"><img src="img/chip.svg" alt=""></div>
+        <h3>Retro 8-Bit</h3><p>Chiptune engine and a tune that speeds up with you</p>
+      </article>
+      <article class="world" style="--a:#7a8b1e" data-src="audio/fart.m4a">
+        <div class="tile"><img src="img/fart.svg" alt=""></div>
+        <h3>Fart Mode</h3><p>Over-the-top comedy farts</p>
+      </article>
+      <article class="world" style="--a:#0097a7" data-src="audio/grid.m4a">
+        <div class="tile"><img src="img/grid.svg" alt=""></div>
+        <h3>Neon Grid</h3><p>Light racer on a neon grid, synth beat follows your speed</p>
+      </article>
+      <article class="world" style="--a:#3949ab" data-src="audio/space.m4a">
+        <div class="tile"><img src="img/space.svg" alt=""></div>
+        <h3>Starfighter</h3><p>Sci-fi starfighter with thrusters and flybys</p>
+      </article>
+      <article class="world" style="--a:#0b5a8c" data-src="audio/sub.m4a">
+        <div class="tile"><img src="img/sub.svg" alt=""></div>
+        <h3>Submarine</h3><p>Sonar, ship’s bell and crash dives</p>
+      </article>
+      <article class="world" style="--a:#f57c00" data-src="audio/twostroke.m4a">
+        <div class="tile"><img src="img/twostroke.svg" alt=""></div>
+        <h3>Chainsaw</h3><p>Screaming two-stroke chainsaw engine</p>
+      </article>
+      <article class="world" style="--a:#1de9b6" data-src="audio/synth-neon.m4a">
+        <div class="tile" style="background:#00897b"><img src="img/synth.svg" alt=""></div>
+        <h3>Synth</h3><p>Retro-future synthesizer with six profiles and tone controls</p>
+        <div class="chips" role="group" aria-label="Synth profile">
+          <button class="chip" aria-pressed="true" data-src="audio/synth-neon.m4a">Neon Drive</button>
+          <button class="chip" aria-pressed="false" data-src="audio/synth-turbine.m4a">Turbine</button>
+          <button class="chip" aria-pressed="false" data-src="audio/synth-hover.m4a">Hover</button>
+          <button class="chip" aria-pressed="false" data-src="audio/synth-warp.m4a">Warp</button>
+          <button class="chip" aria-pressed="false" data-src="audio/synth-phantom.m4a">Phantom Organ</button>
+          <button class="chip" aria-pressed="false" data-src="audio/synth-abyss.m4a">Abyss Pulse</button>
+        </div>
+      </article>
+      <article class="world" style="--a:#5d4037">
+        <div class="tile" style="background:var(--grad)"><img src="img/random.svg" alt=""></div>
+        <h3>Random mode</h3><p>A new sound world every time you stop. Never the same one twice in a row.</p>
+      </article>
+    </div>
+    <p class="note">Tip: use headphones or good speakers. In the car the sound plays at a level you set, mixed with your other audio.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>More than a loop</h2>
+    <p class="sub">The sound is generated live from a driving model, not played back from a recording.</p>
+    <div class="feat">
+      <div><h3>Five-speed gearbox</h3><p>Optional simulated gear shifts with Comfort and Sport modes, throttle blips on downshifts and kickdown.</p></div>
+      <div><h3>Follows your driving</h3><p>Pulling away, accelerating, coasting and braking each sound different, with effects like flybys, sonar pings and backfires.</p></div>
+      <div><h3>Phone and car screen</h3><p>Choose sounds and settings on the car display or on your phone, with a look that changes with each world.</p></div>
+      <div><h3>Private by design</h3><p>No internet permission, no ads, no tracking. Your speed never leaves your phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="requirements">
+  <div class="wrap req">
+    <div>
+      <h2>What you need</h2>
+      <ul>
+        <li><strong>An Android phone</strong> with Android 9 or later</li>
+        <li><strong>Android Auto</strong> in your car, wired or wireless</li>
+        <li><strong>Any electric car</strong>: speed comes from the car; if it doesn’t share it, the app uses GPS while it is running</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Credits</h2>
+      <p class="sub" style="margin-bottom:12px">Some sounds are based on recordings from Freesound:</p>
+      <ul class="credits">
+        <li>“Spaceship flyby” by humanoide9000 (<a href="https://freesound.org/s/703913/">freesound.org/s/703913</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited</li>
+        <li>“Mono tron bike engine” by Hiccupvirus (<a href="https://freesound.org/s/33479/">freesound.org/s/33479</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, edited</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Georg Steinbach · Rev-o-Roar: EV Engine Sounds</span>
+    <nav><a href="privacy.html">Privacy Policy</a></nav>
+  </div>
+</footer>
+
+<script>
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const audio = new Audio();
+audio.preload = 'none';
+let active = null;
+const fmt = s => isFinite(s) ? `0:${String(Math.floor(s)).padStart(2, '0')}` : '0:00';
+
+for (const card of document.querySelectorAll('.world[data-src]')) {
+  const name = card.querySelector('h3').textContent;
+  const player = document.createElement('div');
+  player.className = 'player';
+  player.innerHTML = `<button class="play" aria-label="Play ${name}">${PLAY}</button><div class="bar"><i></i></div><span class="time">0:24</span>`;
+  card.querySelector('.chips') ? card.insertBefore(player, card.querySelector('.chips')) : card.append(player);
+  player.querySelector('.play').onclick = () => toggle(card);
+  for (const chip of card.querySelectorAll('.chip')) chip.onclick = () => {
+    card.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+    card.dataset.src = chip.dataset.src;
+    if (active === card) { stop(); }
+    toggle(card);
+  };
+}
+
+function setUi(card, playing) {
+  card.classList.toggle('playing', playing);
+  const b = card.querySelector('.play');
+  b.innerHTML = playing ? PAUSE : PLAY;
+  b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + card.querySelector('h3').textContent);
+}
+function stop() {
+  audio.pause();
+  if (active) { setUi(active, false); active.querySelector('.bar i').style.width = '0'; }
+  active = null;
+}
+function toggle(card) {
+  if (active === card) {
+    if (audio.paused) { audio.play(); setUi(card, true); } else { audio.pause(); setUi(card, false); }
+    return;
+  }
+  stop();
+  active = card;
+  audio.src = card.dataset.src;
+  audio.play();
+  setUi(card, true);
+}
+audio.ontimeupdate = () => {
+  if (!active) return;
+  active.querySelector('.bar i').style.width = (100 * audio.currentTime / (audio.duration || 24)) + '%';
+  active.querySelector('.time').textContent = fmt(audio.currentTime);
+};
+audio.onended = () => { const c = active; stop(); if (c) c.querySelector('.time').textContent = '0:24'; };
+</script>
+</body>
+</html>
