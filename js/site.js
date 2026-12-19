@@ -183,7 +183,8 @@ function idleLevels(t) {
 
 // ------------------------------------------------------------------ scenes + parallax
 
-const MARGINS = [0.3, 0.14, 0.04];
+const MARGINS = [0.3, 0.14, 0.04, 0.04]; // far, mid, near, vehicle
+const DRIVE = 0.32; // how far a vehicle travels sideways (fraction of the section width) each way
 const worlds = [...document.querySelectorAll('section[data-world]')].map(section => {
   const holder = section.querySelector('.scene');
   const canvases = MARGINS.map(() => holder.appendChild(document.createElement('canvas')));
@@ -197,7 +198,10 @@ function parallax() {
     const r = section.getBoundingClientRect();
     if (r.bottom < -50 || r.top > vh + 50) continue;
     const p = reduceMotion.matches ? 0 : Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-    canvases.forEach((c, i) => { c.style.transform = `translate3d(0, ${(-p * MARGINS[i] * r.height).toFixed(1)}px, 0)`; });
+    canvases.forEach((c, i) => {
+      const dx = i === 3 ? -p * DRIVE * r.width : 0; // vehicles drive left to right as you scroll down
+      c.style.transform = `translate3d(${dx.toFixed(1)}px, ${(-p * MARGINS[i] * r.height).toFixed(1)}px, 0)`;
+    });
   }
 }
 
@@ -224,7 +228,7 @@ document.fonts?.ready.then(layout);
 layout();
 requestAnimationFrame(frame);
 // PREVIEW-ONLY: ?at=<id> hides everything before that element (for screenshots); remove before going live
-{ const at = new URLSearchParams(location.search).get('at');
-  if (at) { const t = document.getElementById(at);
+{ const q = new URLSearchParams(location.search), at = q.get('at');
+  if (at) { const t = document.getElementById(at); t.style.marginTop = `${q.get('dy') || 0}px`;
     for (const el of [document.querySelector('header'), ...document.querySelector('main').children]) { if (el === t) break; el.style.display = 'none'; }
     layout(); } }

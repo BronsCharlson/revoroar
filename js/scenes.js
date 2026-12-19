@@ -98,6 +98,14 @@ const SCENES = {
       for (let x = 0; x < g.W; x += 7) g.r(x, 156, 3, 7, '#2b1408');
       g.r(0, 157, g.W, 1, '#c9c2b8'); g.r(0, 161, g.W, 1, '#c9c2b8');
       for (let i = 0; i < 40; i++) g.p(g.rnd() * g.W, 145 + g.rnd() * 40, i % 2 ? '#6e3a1c' : '#4a220e');
+      // cacti
+      for (const [f, h] of [[0.1, 20], [0.92, 14]]) {
+        const cx = g.at(f);
+        g.r(cx, 146 - h, 4, h, '#2f4a1e'); g.r(cx - 4, 146 - h + 6, 4, 2, '#2f4a1e'); g.r(cx - 4, 146 - h + 2, 2, 5, '#2f4a1e');
+        g.r(cx + 4, 146 - h + 9, 3, 2, '#2f4a1e'); g.r(cx + 5, 146 - h + 4, 2, 6, '#2f4a1e'); g.r(cx + 1, 146 - h, 1, h, '#4a6a2e');
+      }
+    },
+    vehicle(g) {
       const x = g.at(0.3) - 40;
       // tender and coach
       g.r(x - 30, 136, 28, 14, '#3a2a20'); g.r(x - 30, 136, 28, 2, '#5a4030');
@@ -117,12 +125,6 @@ const SCENES = {
       // smoke trailing back
       [[l + 35, 117, 5, '#e8ddd0'], [l + 25, 110, 6, '#d8ccc0'], [l + 12, 104, 7, '#c8bcb0'], [l - 4, 100, 7, '#b8aca0'], [l - 20, 98, 6, '#a89c92']]
         .forEach(([cx, cy, r, c]) => g.disc(cx, cy, r, c));
-      // cacti
-      for (const [f, h] of [[0.1, 20], [0.92, 14]]) {
-        const cx = g.at(f);
-        g.r(cx, 146 - h, 4, h, '#2f4a1e'); g.r(cx - 4, 146 - h + 6, 4, 2, '#2f4a1e'); g.r(cx - 4, 146 - h + 2, 2, 5, '#2f4a1e');
-        g.r(cx + 4, 146 - h + 9, 3, 2, '#2f4a1e'); g.r(cx + 5, 146 - h + 4, 2, 6, '#2f4a1e'); g.r(cx + 1, 146 - h, 1, h, '#4a6a2e');
-      }
     },
   },
 
@@ -147,6 +149,13 @@ const SCENES = {
     near(g) {
       g.r(0, 150, g.W, g.bottom - 150, '#0a2a3a');
       g.ridge(156, 6, 5, '#0d3446', 0.7);
+      // bubbles and fish
+      for (const [f, y, c] of [[0.15, 60, '#ff9a5a'], [0.2, 66, '#ff9a5a'], [0.85, 120, '#7ff0c0']]) {
+        const fx = g.at(f); g.r(fx, y, 4, 2, c); g.p(fx - 1, y - 1, c); g.p(fx - 1, y + 2, c); g.p(fx + 3, y, '#041a30');
+      }
+      for (let x = 0; x < g.W; x += 9) g.r(x + (x % 4), 158 + (x % 3), 3, 2, '#174a5a');
+    },
+    vehicle(g) {
       const cx = g.at(0.66), cy = 92;
       // light cone ahead
       g.alpha(0.16, () => { for (let i = 0; i < 70; i++) g.r(cx + 36 + i, cy - 1 - i * 0.3, 1, 3 + i * 0.6, '#fff6c0'); });
@@ -157,12 +166,7 @@ const SCENES = {
       for (const px of [-16, -4, 8, 20]) { g.disc(cx + px, cy, 2, '#2a3f55'); g.p(cx + px, cy, '#9ff3ff'); }
       g.r(cx - 44, cy - 5, 4, 10, '#c8822a'); g.r(cx - 40, cy - 1, 4, 2, '#c8822a');
       g.r(cx + 35, cy - 1, 2, 2, '#fff6c0');
-      // bubbles and fish
       for (const [bx, by, r] of [[-42, 76, 2], [-46, 66, 1], [-40, 58, 2], [-45, 48, 1]]) { g.disc(cx + bx, by, r, '#9ff3ff'); if (r > 1) g.p(cx + bx, by, '#0b5a8c'); }
-      for (const [f, y, c] of [[0.15, 60, '#ff9a5a'], [0.2, 66, '#ff9a5a'], [0.85, 120, '#7ff0c0']]) {
-        const fx = g.at(f); g.r(fx, y, 4, 2, c); g.p(fx - 1, y - 1, c); g.p(fx - 1, y + 2, c); g.p(fx + 3, y, '#041a30');
-      }
-      for (let x = 0; x < g.W; x += 9) g.r(x + (x % 4), 158 + (x % 3), 3, 2, '#174a5a');
     },
   },
 
@@ -189,6 +193,9 @@ const SCENES = {
       g.r(0, 150, g.W, g.bottom - 150, '#04141a');
       for (let x = 10; x < g.W; x += 42) { g.r(x, 132, 6, g.bottom - 132, '#1c3236'); g.r(x - 2, 132, 10, 2, '#2c4a50'); }
       g.r(0, 128, g.W, 5, '#2c4a50'); g.r(0, 128, g.W, 1, '#7ff0f0');
+      for (let i = 0; i < 30; i++) g.p(g.rnd() * g.W, 152 + g.rnd() * 30, '#0c2a30');
+    },
+    vehicle(g) {
       const x = g.at(0.28) - 56;
       g.alpha(0.35, () => g.r(x - 30, 126, 150, 2, '#4de1e6'));
       g.r(x, 112, 104, 14, '#e8f4f4'); g.r(x, 112, 104, 1, '#ffffff');
@@ -198,7 +205,6 @@ const SCENES = {
       g.r(x + 104, 116, 8, 3, '#7ff0f0');
       g.r(x, 124, 116, 2, '#0097a7');
       g.r(x + 50, 112, 1, 14, '#c0d4d4'); g.r(x + 26, 112, 1, 14, '#c0d4d4'); g.r(x + 78, 112, 1, 14, '#c0d4d4');
-      for (let i = 0; i < 30; i++) g.p(g.rnd() * g.W, 152 + g.rnd() * 30, '#0c2a30');
     },
   },
 
@@ -216,6 +222,14 @@ const SCENES = {
     near(g) {
       g.r(0, 148, g.W, g.bottom - 148, '#1a0c22');
       g.r(0, 148, g.W, 1, '#3a1a4a');
+      for (const [f, h] of [[0.12, 18], [0.86, 24], [0.94, 12]]) {
+        const x = g.at(f);
+        g.r(x, 150 - h, 3, h, '#0f0818'); g.r(x - 3, 150 - h + 6, 3, 2, '#0f0818'); g.r(x - 3, 150 - h + 2, 2, 5, '#0f0818');
+        g.r(x + 3, 150 - h + 8, 3, 2, '#0f0818'); g.r(x + 4, 150 - h + 4, 2, 5, '#0f0818');
+      }
+      for (let i = 0; i < 30; i++) g.p(g.rnd() * g.W, 152 + g.rnd() * 30, '#2a1438');
+    },
+    vehicle(g) {
       const cx = g.at(0.7), cy = 72;
       g.alpha(0.22, () => { for (let y = cy + 6; y < 156; y++) { const w = 12 + (y - cy) * 0.55; g.r(cx - w / 2, y, w, 1, '#9fffb0'); } });
       g.alpha(0.35, () => g.ellipse(cx, 154, 24, 3, '#9fffb0'));
@@ -223,12 +237,6 @@ const SCENES = {
       g.ellipse(cx, cy + 1, 24, 5, '#b8c0cc'); g.r(cx - 24, cy, 49, 1, '#e2e8f0');
       g.ellipse(cx, cy + 5, 12, 2, '#6a7080');
       ['#ff3ea5', '#5ff3f0', '#ffd27a', '#ff3ea5', '#5ff3f0', '#ffd27a', '#ff3ea5'].forEach((c, i) => g.r(cx - 18 + i * 6, cy + 2, 2, 2, c));
-      for (const [f, h] of [[0.12, 18], [0.86, 24], [0.94, 12]]) {
-        const x = g.at(f);
-        g.r(x, 150 - h, 3, h, '#0f0818'); g.r(x - 3, 150 - h + 6, 3, 2, '#0f0818'); g.r(x - 3, 150 - h + 2, 2, 5, '#0f0818');
-        g.r(x + 3, 150 - h + 8, 3, 2, '#0f0818'); g.r(x + 4, 150 - h + 4, 2, 5, '#0f0818');
-      }
-      for (let i = 0; i < 30; i++) g.p(g.rnd() * g.W, 152 + g.rnd() * 30, '#2a1438');
     },
   },
 
@@ -260,8 +268,10 @@ const SCENES = {
       const vx = g.at(0.5);
       for (const y of [130, 133, 137, 142, 149, 158, 170, 186]) g.alpha(0.5 + (y - 130) / 120, () => g.r(0, y, g.W, 1, '#ff3ea5'));
       g.alpha(0.75, () => { for (let i = -14; i <= 14; i++) for (let y = 129; y < g.bottom; y++) g.p(vx + i * (y - 124) / 1.6, y, '#ff3ea5'); });
+    },
+    vehicle(g) {
       const bx = g.at(0.3);
-      g.alpha(0.5, () => { g.r(0, 150, bx, 1, '#2de2e6'); g.r(0, 152, bx, 1, '#ff3ea5'); });
+      g.alpha(0.5, () => { g.r(-g.W, 150, bx + g.W, 1, '#2de2e6'); g.r(-g.W, 152, bx + g.W, 1, '#ff3ea5'); });
       g.r(bx, 147, 26, 5, '#2de2e6'); g.r(bx + 6, 143, 12, 4, '#2de2e6'); g.r(bx + 8, 144, 7, 2, '#0d0418');
       g.r(bx + 2, 152, 5, 3, '#f2eef8'); g.r(bx + 19, 152, 5, 3, '#f2eef8'); g.r(bx + 26, 148, 2, 2, '#ffffff');
     },
@@ -298,6 +308,8 @@ const SCENES = {
       }
       const px = g.at(0.86) - 25;
       g.r(px, 126, 50, 6, '#5a1e6a'); g.r(px, 126, 50, 1, '#ff7cc4');
+    },
+    vehicle(g) {
       const cx = g.at(0.72);
       g.r(cx, 136, 24, 6, '#5ff3f0'); g.r(cx + 5, 131, 13, 5, '#5ff3f0'); g.r(cx + 7, 132, 4, 3, '#2b0f3a'); g.r(cx + 12, 132, 4, 3, '#2b0f3a');
       g.r(cx + 2, 142, 5, 4, '#2b0f3a'); g.r(cx + 17, 142, 5, 4, '#2b0f3a'); g.r(cx + 24, 137, 2, 2, '#ffd23a');
@@ -352,8 +364,10 @@ function drawScene(world, canvases, section, margins) {
   if (!scene) return;
   const sh = section.clientHeight, sw = section.clientWidth;
   const W = Math.max(90, Math.round(ROWS * sw / sh));
-  ['far', 'mid', 'near'].forEach((layer, i) => {
+  ['far', 'mid', 'near', 'vehicle'].forEach((layer, i) => {
     const c = canvases[i], m = margins[i];
+    if (!c) return;
+    if (!scene[layer]) { c.width = c.height = 1; c.style.display = 'none'; return; }
     const extra = Math.ceil(ROWS * m);
     c.width = W; c.height = ROWS + 2 * extra;
     c.style.top = `${-m * 100}%`; c.style.height = `${(1 + 2 * m) * 100}%`;
