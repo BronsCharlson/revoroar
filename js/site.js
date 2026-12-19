@@ -227,8 +227,3 @@ reduceMotion.addEventListener?.('change', () => { parallax(); heroBars.draw(idle
 document.fonts?.ready.then(layout);
 layout();
 requestAnimationFrame(frame);
-// PREVIEW-ONLY: ?at=<id> hides everything before that element (for screenshots); remove before going live
-{ const q = new URLSearchParams(location.search), at = q.get('at');
-  if (at) { const t = document.getElementById(at); t.style.marginTop = `${q.get('dy') || 0}px`;
-    for (const el of [document.querySelector('header'), ...document.querySelector('main').children]) { if (el === t) break; el.style.display = 'none'; }
-    layout(); } }
