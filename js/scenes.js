@@ -129,6 +129,8 @@ const SCENES = {
   },
 
   sub: {
+    // drawn facing right, shown mirrored: travels right to left
+    mirror: true, dir: -1,
     far(g) {
       g.bands([[0, '#0e6a9a'], [30, '#0b5a8c'], [70, '#08406a'], [110, '#062c4c'], [150, '#041a30']]);
       g.alpha(0.13, () => {
@@ -156,7 +158,7 @@ const SCENES = {
       for (let x = 0; x < g.W; x += 9) g.r(x + (x % 4), 158 + (x % 3), 3, 2, '#174a5a');
     },
     vehicle(g) {
-      const cx = g.at(0.66), cy = 92;
+      const cx = g.at(0.34), cy = 92;
       // light cone ahead
       g.alpha(0.16, () => { for (let i = 0; i < 70; i++) g.r(cx + 36 + i, cy - 1 - i * 0.3, 1, 3 + i * 0.6, '#fff6c0'); });
       g.ellipse(cx, cy, 36, 8, '#e8a030');
@@ -317,6 +319,7 @@ const SCENES = {
   },
 
   synth: {
+    dir: -1,
     far(g) {
       g.bands([[0, '#02140f'], [60, '#042a22'], [100, '#063a30'], [125, '#0b5a48']]);
       g.stars(60, g.top, 90, ['#d8fff4', '#ffffff']);
@@ -338,19 +341,25 @@ const SCENES = {
       }
     },
     near(g) {
+      // neon floor: dark plane, glowing horizon, perspective lines towards a vanishing point
       g.r(0, 138, g.W, g.bottom - 138, '#03100c');
       g.r(0, 138, g.W, 1, '#1de9b6');
-      const vx = g.at(0.32);
-      for (let y = 139; y < g.bottom; y++) {
-        const w = 4 + (y - 138) * 2.2;
-        g.r(vx - w / 2, y, w, 1, '#1a1f24');
-        if ((y >> 2) % 2 === 0) g.r(vx - 1, y, 2 + (y - 138) / 20, 1, '#ffd27a');
-        g.r(vx - w / 2, y, 1, 1, '#5ff3f0'); g.r(vx + w / 2 - 1, y, 1, 1, '#5ff3f0');
-      }
-      for (const s of [-1, 1]) for (let k = 1; k < 6; k++) {
-        const y = 138 + k * k * 2, x = vx + s * (6 + (y - 138) * 1.4);
-        g.r(x, y - 2 - k * 2, 1, 2 + k * 2, '#2a4a44'); g.r(x - 1, y - 3 - k * 2, 3, 1, '#7fffe0');
-      }
+      for (const y of [140, 143, 147, 152, 159, 168, 180]) g.alpha(0.25 + (y - 140) / 100, () => g.r(0, y, g.W, 1, '#0f6a54'));
+      const vx = g.at(0.5);
+      g.alpha(0.45, () => { for (let i = -12; i <= 12; i++) for (let y = 139; y < g.bottom; y++) g.p(vx + i * (y - 134) / 1.4, y, '#0f6a54'); });
+    },
+    // a light cycle facing left, its light wall trailing to the right
+    vehicle(g) {
+      const x = g.at(0.36), gy = 160;
+      g.alpha(0.3, () => g.r(x + 38, gy - 15, g.W * 2, 9, '#1de9b6'));
+      g.r(x + 38, gy - 15, g.W * 2, 1, '#7fffe0');
+      g.alpha(0.6, () => g.r(x + 38, gy - 7, g.W * 2, 1, '#1de9b6'));
+      for (const [y, a, b] of [[gy - 17, 11, 30], [gy - 16, 7, 34], [gy - 15, 4, 38], [gy - 14, 3, 38], [gy - 13, 3, 38], [gy - 12, 3, 38], [gy - 11, 4, 37], [gy - 10, 8, 34]])
+        g.r(x + a, y, b - a, 1, '#145a4a');
+      g.r(x + 11, gy - 17, 19, 1, '#1de9b6'); g.r(x + 7, gy - 16, 4, 1, '#1de9b6'); g.r(x + 4, gy - 15, 3, 1, '#1de9b6');
+      g.r(x + 3, gy - 14, 1, 3, '#1de9b6'); g.r(x + 8, gy - 10, 26, 1, '#1de9b6'); g.r(x + 6, gy - 13, 28, 1, '#7fffe0');
+      g.disc(x + 21, gy - 20, 3, '#145a4a'); g.r(x + 18, gy - 21, 2, 1, '#7fffe0'); g.r(x + 22, gy - 18, 8, 2, '#145a4a');
+      for (const wx of [x + 7, x + 33]) { g.disc(wx, gy - 6, 6, '#1de9b6'); g.disc(wx, gy - 6, 4, '#03100c'); g.disc(wx, gy - 6, 1, '#7fffe0'); }
     },
   },
 };
@@ -374,9 +383,10 @@ function drawScene(world, canvases, section, margins) {
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
     ctx.save(); ctx.translate(0, extra);
+    if (layer === 'vehicle' && scene.mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
     scene[layer](painter(ctx, W, -extra, ROWS + extra, world.length * 97 + i * 13));
     ctx.restore();
   });
 }
 
-window.RevScenes = { drawScene, worlds: Object.keys(SCENES) };
+window.RevScenes = { drawScene, worlds: Object.keys(SCENES), dir: world => (SCENES[world] && SCENES[world].dir) || 1 };

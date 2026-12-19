@@ -188,18 +188,18 @@ const DRIVE = 0.32; // how far a vehicle travels sideways (fraction of the secti
 const worlds = [...document.querySelectorAll('section[data-world]')].map(section => {
   const holder = section.querySelector('.scene');
   const canvases = MARGINS.map(() => holder.appendChild(document.createElement('canvas')));
-  return { section, canvases };
+  return { section, canvases, dir: RevScenes.dir(section.dataset.world) };
 });
 function drawScenes() { for (const w of worlds) RevScenes.drawScene(w.section.dataset.world, w.canvases, w.section, MARGINS); }
 
 function parallax() {
   const vh = innerHeight;
-  for (const { section, canvases } of worlds) {
+  for (const { section, canvases, dir } of worlds) {
     const r = section.getBoundingClientRect();
     if (r.bottom < -50 || r.top > vh + 50) continue;
     const p = reduceMotion.matches ? 0 : Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
     canvases.forEach((c, i) => {
-      const dx = i === 3 ? -p * DRIVE * r.width : 0; // vehicles drive left to right as you scroll down
+      const dx = i === 3 ? -p * dir * DRIVE * r.width : 0; // dir 1: left to right as you scroll down
       c.style.transform = `translate3d(${dx.toFixed(1)}px, ${(-p * MARGINS[i] * r.height).toFixed(1)}px, 0)`;
     });
   }
