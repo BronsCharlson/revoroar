@@ -35,7 +35,7 @@ a{color:inherit}
 .hero-copy{margin-top:clamp(32px,5vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:end}
 h1{font-size:clamp(36px,6.4vw,68px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .lead{font-size:clamp(18px,2.1vw,21px);color:var(--mute);max-width:40ch;margin:0}
-.hero-copy img{width:clamp(96px,12vw,140px);height:auto;border-radius:24%}
+.hero-copy img{width:clamp(96px,12vw,140px);height:auto;border-radius:24%;box-shadow:0 0 0 1px #2c2932,0 20px 60px rgba(95,243,240,.14)}
 
 /* ---------------------------------------------------------------- plain sections */
 .band{padding:clamp(56px,8vw,96px) 0}
